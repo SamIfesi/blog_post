@@ -1,0 +1,83 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+:root {
+  color-scheme: dark;
+
+  --primary: #d6e8ee;
+  --primary-500: #97cad8;
+  --primary-700: #018abe;
+  --secondary: #02457a;
+
+  --background: #001b48;
+  --background-500: #0a1931;
+  --bg-gradient: linear-gradient(180deg, #071124 0%, #081225 100%);
+
+  --Input-border: #ffffff0f;
+  --Input-focus: 0 0 10px 1px rgba(38, 99, 235, 0.12);
+
+  --red: #ef4444;
+  --text: #fafafa;
+  --text-500: #b3b3b3;
+  --text-700: #808080;
+  --ff-Inter: "Inter";
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--ff-Inter);
+}
+main {
+  background: var(--bg-gradient);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+form {
+  background: var(--background-500);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 22rem;
+  height: 23rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+label, input, button {
+  width: 100%;
+}
+label{
+  font-size: .8rem;
+  color: var(--text-500);
+  margin-top: .5rem;
+}
+input{
+  background: transparent;
+  border: 1px solid var(--Input-border);
+  outline:none;
+  border-radius: .3rem;
+  padding: .7rem;
+  margin:.5rem 0;
+}
+input:focus{
+  box-shadow: var(--Input-focus);
+  border-color: var(--secondary);
+}
+button{
+  background: var(--secondary);
+  color: white;
+  border: none;
+  padding: 0.85rem;
+  margin-top: .5rem;
+  border-radius: 0.3rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+botton:hover{
+  background: var(--primary-700);
+}

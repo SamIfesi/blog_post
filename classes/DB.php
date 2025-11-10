@@ -1,0 +1,37 @@
+<?php
+
+class DB{
+    private $host = "localhost";
+    private $user = "samrose";
+    private $password = "password";
+    private $database = "first_db";
+    private $charset = "utf8mb4";
+    private $pdo;
+    private $error;
+
+    public function __construct()
+    {
+        $dns = "mysql:host=$this->host;dbname=$this->database;charset=$this->charset";
+        try {
+            $this->pdo = new PDO($dns, $this->user,$this->password);
+            echo "connection successful";
+        } catch (PDOException $e) {
+            echo "Connection failed, an  error occurred: " . $e->getMessage();
+        }
+    }
+
+    function insert (string $title, string $body, string $author){
+        $sql = "INSERT INTO `posts` (`title`, `body`, `author`) VALUES('$title', '$body', '$author')";
+
+        // run the sql 
+        $result = $this->pdo->query($sql);
+
+        if($result){
+           $msg = "successful";
+            return $msg;
+        }else{
+            $msg = "Error occurred";
+            return $msg;
+        }
+    }
+}
