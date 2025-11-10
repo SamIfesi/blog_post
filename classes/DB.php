@@ -1,6 +1,7 @@
 <?php
 
-class DB{
+class DB
+{
     private $host = "localhost";
     private $user = "samrose";
     private $password = "password";
@@ -13,25 +14,35 @@ class DB{
     {
         $dns = "mysql:host=$this->host;dbname=$this->database;charset=$this->charset";
         try {
-            $this->pdo = new PDO($dns, $this->user,$this->password);
-            echo "connection successful";
+            $this->pdo = new PDO($dns, $this->user, $this->password);
+            $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            $this->pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_OBJ);
+            
         } catch (PDOException $e) {
             echo "Connection failed, an  error occurred: " . $e->getMessage();
         }
     }
 
-    function insert (string $title, string $body, string $author){
+    function insert(string $title, string $body, string $author)
+    {
         $sql = "INSERT INTO `posts` (`title`, `body`, `author`) VALUES('$title', '$body', '$author')";
 
         // run the sql 
         $result = $this->pdo->query($sql);
 
-        if($result){
-           $msg = "successful";
+        if ($result) {
+            $msg = "successful";
             return $msg;
-        }else{
+        } else {
             $msg = "Error occurred";
             return $msg;
         }
+    }
+    public function readAll()
+    {
+        $sql = "SELECT * FROM `posts`";
+        $result = $this->pdo->query($sql);
+        $data = $result->fetchAll();
+        return $data;
     }
 }

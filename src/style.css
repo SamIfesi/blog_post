@@ -1,7 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 :root {
-  color-scheme: dark;
-
   --primary: #d6e8ee;
   --primary-500: #97cad8;
   --primary-700: #018abe;
@@ -48,36 +46,101 @@ form {
   flex-direction: column;
   align-items: center;
 }
-label, input, button {
+label,
+input,
+button {
   width: 100%;
 }
-label{
-  font-size: .8rem;
+label {
+  font-size: 0.8rem;
   color: var(--text-500);
-  margin-top: .5rem;
+  margin-top: 0.5rem;
 }
-input{
+input {
   background: transparent;
   border: 1px solid var(--Input-border);
-  outline:none;
-  border-radius: .3rem;
-  padding: .7rem;
-  margin:.5rem 0;
+  outline: none;
+  border-radius: 0.3rem;
+  padding: 0.7rem;
+  margin: 0.5rem 0;
 }
-input:focus{
+input:focus {
   box-shadow: var(--Input-focus);
   border-color: var(--secondary);
 }
-button{
+button {
   background: var(--secondary);
   color: white;
   border: none;
   padding: 0.85rem;
-  margin-top: .5rem;
+  margin-top: 0.5rem;
   border-radius: 0.3rem;
   font-weight: 600;
   cursor: pointer;
 }
-botton:hover{
+botton:hover {
   background: var(--primary-700);
+}
+.view {
+  margin: 1rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--primary-500);
+  padding: 0.5rem 1rem;
+  background: var(--background-500);
+  border-radius: 2rem;
+}
+
+/* VIEW BLOG */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+.blog-title {
+  font-size: 2rem;
+  color: var(--text-500);
+}
+.blog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.card {
+  background: var(--background-500);
+  border: 1px solid var(--Input-border);
+  border-radius: 0.8rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px #00000033;
+}
+.post-title {
+  font-size: 1.25rem;
+  color: var(--primary-500);
+}
+.meta {
+  font-size: 0.75rem;
+  color: var(--text-700);
+  margin: 1rem 0;
+}
+.post-excerpt {
+  font-size: 1rem;
+  color: var(--text-500);
+  margin: 0 0 1rem 0;
+}
+.link {
+  font-size: 0.6rem;
+  text-decoration: none;
+  color: var(--primary-500);
+  padding: 0.5rem 0;
+}
+@media (min-width: 48rem) {
+  main {
+    padding:2rem 6rem;
+  }
+  form {
+    /* max-width: 28rem; */
+    height: 26rem;
+  }
 }
