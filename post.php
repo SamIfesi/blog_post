@@ -3,14 +3,48 @@
 require "functions/autoload.php";
 $db = new DB();
 $all_posts = $db->readAll();
+?>
 
-if ($_SERVER['REQUEST_METHOD'] == 'GET') {
-    echo $_GET['post'];
-}
-// $json_posts = json_encode($all_posts);
+<!DOCTYPE html>
+<html lang="en">
 
-// foreach ($all_posts as $post) {
-//     echo "<h2>" . htmlspecialchars($post->title) . "</h2><br>";
-//     echo "<p>" . "<br>" . (htmlspecialchars($post->body)) . "</p><br>";
-//     echo "<h4>By " . htmlspecialchars($post->author) . "</h4><br>";
-// }
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSTs FROM DATABASE</title>
+</head>
+
+<body>
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>NO</th>
+                    <th>Title</th>
+                    <th>Body</th>
+                    <th>Author</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+                $count = 1;
+                foreach ($all_posts as $post):
+                ?>
+                    <tr>
+                        <td><?php echo $count ?></td>
+                        <td><?php echo $post->title ?></td>
+                        <td><?php echo $post->body ?></td>
+                        <td><?php echo $post->author ?></td>
+                        <td><a href="edit.php?post=<?php echo $post->id; ?>">Edit</a></td>
+                    </tr>
+                <?php
+                    $count++;
+                endforeach;
+                ?>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

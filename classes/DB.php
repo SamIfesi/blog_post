@@ -45,4 +45,11 @@ class DB
         $data = $result->fetchAll();
         return $data;
     }
+
+    public function show($post){
+        $sql = "SELECT * FROM `posts` WHERE `id` = $post";
+        $result = $this->pdo->query($sql);
+        $data = $result->fetch();
+        return $data;
+    }
 }
